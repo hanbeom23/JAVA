@@ -1,0 +1,21 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int limit = (int) Math.sqrt(n);
+
+        StringBuilder sb = new StringBuilder();
+        for (int d = 1; d <= limit; d++) {
+            if (n % d == 0) {
+                if (sb.length() > 0) sb.append(" ");
+                sb.append(d);
+            }
+        }
+        System.out.println(sb);
+
+        sc.close();
+    }
+}
