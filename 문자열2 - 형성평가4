@@ -1,0 +1,37 @@
+import java.util.Scanner;
+
+public class Main {
+    public static String removeChar(String text, String target) {
+        String result = "";
+        for (int i = 0; i < text.length(); i++) {
+            String ch = text.substring(i, i + 1);
+            if (!ch.equals(target)) {
+                result += ch;
+            }
+        }
+        return result;
+    }
+
+    public static boolean isPalindromeAfterRemoval(String text, String target) {
+        String s = removeChar(text, target);
+        int n = s.length();
+        for (int i = 0; i < n / 2; i++) {
+            if (!s.substring(i, i + 1).equals(s.substring(n - 1 - i, n - i))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int t = sc.nextInt();
+        sc.nextLine();
+        for (int tc = 0; tc < t; tc++) {
+            String text = sc.nextLine();
+            String target = sc.nextLine();
+            System.out.println(isPalindromeAfterRemoval(text, target));
+        }
+        sc.close();
+    }
+}
