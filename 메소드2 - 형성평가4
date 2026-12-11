@@ -1,0 +1,26 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+
+        int x = sc.nextInt();
+        int y = sc.nextInt();
+        int minX = x, maxX = x, minY = y, maxY = y;
+
+        for (int i = 1; i < n; i++) {
+            x = sc.nextInt();
+            y = sc.nextInt();
+            minX = Math.min(minX, x);
+            maxX = Math.max(maxX, x);
+            minY = Math.min(minY, y);
+            maxY = Math.max(maxY, y);
+        }
+
+        System.out.println((maxX - minX) * (maxY - minY));
+
+        sc.close();
+    }
+}
